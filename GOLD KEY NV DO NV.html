@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goldkey – Chauffeur & Valet Premium | Luanda, Angola</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #D4A847;
+  --gold-light: #E8C06A;
+  --gold-dark: #A8822A;
+  --black: #080808;
+  --dark: #111111;
+  --dark2: #181818;
+  --card: #1E1E1E;
+  --card2: #242424;
+  --cream: #F2E8D0;
+  --cream-soft: #F8F2E4;
+  --white: #FFFFFF;
+  --text-dim: rgba(255,255,255,0.55);
+  --text-subtle: rgba(255,255,255,0.3);
+  --border: rgba(255,255,255,0.07);
+  --border-gold: rgba(212,168,71,0.25);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--white); overflow-x: hidden; }
+
+/* ─── UTILITIES ─── */
+.eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  display: block;
+  margin-bottom: 14px;
+}
+.display {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: var(--black);
+  padding: 14px 30px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--white);
+  padding: 13px 30px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+.gold-line {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  display: block;
+  margin-bottom: 32px;
+}
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  height: 72px;
+  background: rgba(8,8,8,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+}
+.nav-brand-key {
+  color: var(--gold);
+  font-size: 1.1rem;
+}
+.nav-brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--white);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex; align-items: center; gap: 36px; list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  background: var(--gold) !important;
+  color: var(--black) !important;
+  padding: 10px 22px !important;
+  border-radius: 4px !important;
+  font-weight: 600 !important;
+}
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+.hamburger span { display: block; width: 22px; height: 1.5px; background: var(--white); transition: all 0.3s; }
+
+/* ─── MOBILE MENU ─── */
+.mobile-overlay {
+  display: none; position: fixed; inset: 0; z-index: 199;
+  background: rgba(8,8,8,0.98);
+  flex-direction: column; align-items: center; justify-content: center; gap: 36px;
+}
+.mobile-overlay.open { display: flex; }
+.mobile-overlay a {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 300;
+  color: rgba(255,255,255,0.7); text-decoration: none;
+  transition: color 0.2s;
+}
+.mobile-overlay a:hover { color: var(--gold); }
+.mobile-close { position: absolute; top: 24px; right: 24px; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; padding: 8px; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  background: var(--black);
+  display: grid; place-items: center;
+  padding: 120px 48px 80px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 30%, rgba(212,168,71,0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(212,168,71,0.04) 0%, transparent 60%);
+}
+.hero-content { position: relative; z-index: 1; max-width: 820px; }
+.hero h1 { font-size: clamp(3.5rem, 9vw, 7rem); color: var(--white); margin-bottom: 28px; }
+.hero h1 em { font-style: italic; color: var(--gold); }
+.hero-sub {
+  font-size: 1rem; color: var(--text-dim); line-height: 1.75;
+  max-width: 480px; margin: 0 auto 52px;
+}
+.hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.hero-stats {
+  position: absolute; bottom: 48px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 60px;
+  border-top: 1px solid var(--border);
+  padding-top: 32px;
+}
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem; font-weight: 300; color: var(--gold);
+  display: block; line-height: 1;
+}
+.stat-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-subtle); margin-top: 6px; }
+
+/* ─── MARQUEE ─── */
+.marquee-wrap {
+  background: var(--gold);
+  overflow: hidden; white-space: nowrap;
+  padding: 14px 0;
+}
+.marquee-track {
+  display: inline-block;
+  animation: marquee 22s linear infinite;
+}
+.marquee-track span {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--black); padding: 0 32px;
+}
+.marquee-track span::before { content: '✦'; margin-right: 32px; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ─── ABOUT STRIP ─── */
+.about-strip {
+  background: var(--dark2);
+  padding: 100px 48px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  max-width: 1200px; margin: 0 auto;
+}
+.about-strip-text .display { font-size: clamp(2.4rem, 5vw, 3.8rem); color: var(--white); margin-bottom: 24px; }
+.about-strip-text p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.8; margin-bottom: 36px; }
+.about-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.about-num-card {
+  background: var(--card); border: 1px solid var(--border-gold);
+  border-radius: 6px; padding: 24px;
+}
+.about-num-card .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.6rem; font-weight: 300; color: var(--gold); display: block;
+}
+.about-num-card .label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-subtle); margin-top: 4px; }
+
+/* ─── SERVICES ─── */
+.services { background: var(--black); padding: 100px 48px; }
+.services-header { text-align: center; margin-bottom: 64px; }
+.services-header .display { font-size: clamp(2.5rem, 5vw, 4rem); color: var(--white); }
+.services-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 2px; max-width: 900px; margin: 0 auto;
+}
+.service-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 48px 40px;
+  position: relative;
+  transition: border-color 0.3s;
+}
+.service-card:hover { border-color: var(--border-gold); }
+.service-icon-wrap {
+  width: 56px; height: 56px; background: var(--gold);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; margin-bottom: 28px;
+}
+.service-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 400; color: var(--white); margin-bottom: 14px;
+}
+.service-card p { color: var(--text-dim); font-size: 0.9rem; line-height: 1.75; }
+
+/* ─── QUOTE ─── */
+.quote-block {
+  background: var(--cream);
+  padding: 100px 48px;
+  text-align: center;
+}
+.quote-big {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight: 300; color: var(--black);
+  max-width: 700px; margin: 0 auto 40px;
+  line-height: 1.45; font-style: italic;
+}
+.quote-attrs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 40px; }
+.attr-pill {
+  border: 1px solid rgba(0,0,0,0.2); border-radius: 2px;
+  padding: 7px 18px; font-size: 0.68rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--black); font-weight: 500;
+}
+.quote-block .btn-primary { background: var(--black); color: var(--gold); }
+.quote-block .btn-primary:hover { background: #1a1a1a; }
+
+/* ─── COMFORT ─── */
+.comfort { background: var(--dark); padding: 100px 48px; }
+.comfort-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.comfort-text .display { font-size: clamp(2.2rem, 4.5vw, 3.6rem); color: var(--white); margin-bottom: 24px; }
+.comfort-text p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.8; margin-bottom: 36px; }
+.comfort-pillars { display: flex; flex-direction: column; gap: 20px; }
+.comfort-pillar {
+  display: flex; align-items: flex-start; gap: 18px;
+  padding: 20px 24px; background: var(--card); border: 1px solid var(--border); border-radius: 6px;
+}
+.pillar-icon { font-size: 1.4rem; flex-shrink: 0; }
+.pillar-text h4 { font-size: 0.85rem; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+.pillar-text p { font-size: 0.82rem; color: var(--text-dim); line-height: 1.6; }
+
+/* ─── PRICING ─── */
+.pricing { background: var(--cream-soft); padding: 100px 48px; }
+.pricing-header { text-align: center; margin-bottom: 64px; }
+.pricing-header .eyebrow { color: var(--gold-dark); }
+.pricing-header .display { font-size: clamp(2.2rem, 5vw, 3.8rem); color: var(--black); }
+.pricing-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 20px; max-width: 1100px; margin: 0 auto;
+}
+.pricing-card {
+  background: var(--white);
+  border: 1px solid #E0D5C0;
+  border-radius: 8px; padding: 40px 32px;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.pricing-card.featured {
+  border-color: var(--gold-dark);
+  box-shadow: 0 12px 48px rgba(168,130,42,0.15);
+  transform: translateY(-8px);
+}
+.featured-badge {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--gold-dark); color: var(--white);
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 5px 16px; border-radius: 20px; white-space: nowrap;
+}
+.plan-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem; font-weight: 400; color: var(--black);
+  margin-bottom: 4px; text-align: center;
+}
+.plan-underline { width: 30px; height: 2px; background: var(--gold); margin: 0 auto 20px; }
+.plan-desc { font-size: 0.85rem; color: #666; line-height: 1.65; margin-bottom: 24px; text-align: center; min-height: 72px; }
+.plan-desc strong { color: var(--black); }
+.plan-divider { width: 100%; height: 1px; background: #E8E0CC; margin-bottom: 24px; }
+.plan-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; flex: 1; }
+.plan-features li { display: flex; align-items: center; gap: 12px; font-size: 0.85rem; color: #333; }
+.plan-features li .chk {
+  width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.6rem; border: 1.5px solid var(--gold-dark); color: var(--gold-dark);
+}
+.plan-features li.off .chk { border-color: #CCC; color: #CCC; }
+.plan-features li.off span { color: #AAA; }
+.pricing-card .btn-primary { text-align: center; justify-content: center; border-radius: 40px; }
+.pricing-card:not(.featured) .btn-primary { background: var(--black); color: var(--gold); }
+.pricing-card:not(.featured) .btn-primary:hover { background: #222; }
+
+/* ─── BOOKING ─── */
+.booking { background: var(--dark2); padding: 100px 48px; }
+.booking-header { text-align: center; margin-bottom: 64px; }
+.booking-header .display { font-size: clamp(2.2rem, 5vw, 3.8rem); color: var(--white); }
+.booking-header p { color: var(--text-dim); font-size: 0.92rem; margin-top: 14px; }
+.booking-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; max-width: 980px; margin: 0 auto;
+  overflow: hidden;
+}
+.booking-top {
+  background: rgba(212,168,71,0.06);
+  border-bottom: 1px solid var(--border);
+  padding: 28px 36px;
+  display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-end;
+}
+.bk-field { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 180px; }
+.bk-field label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); }
+.bk-select, .bk-input {
+  background: var(--dark); border: 1px solid var(--border);
+  color: var(--white); padding: 12px 16px; border-radius: 4px;
+  font-family: 'Inter', sans-serif; font-size: 0.88rem;
+  appearance: none; cursor: pointer;
+  transition: border-color 0.2s;
+}
+.bk-select:hover, .bk-input:hover { border-color: var(--border-gold); }
+.bk-select:focus, .bk-input:focus { outline: none; border-color: var(--gold); }
+.bk-select-wrap { position: relative; }
+.bk-select-wrap::after {
+  content: '↓'; position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--gold); pointer-events: none; font-size: 0.8rem;
+}
+.booking-body { display: grid; grid-template-columns: 1fr 1fr; }
+.bk-calendar { padding: 32px 36px; border-right: 1px solid var(--border); }
+.cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.cal-month {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem; font-weight: 400; color: var(--white);
+}
+.cal-nav {
+  background: none; border: 1px solid var(--border); color: var(--white);
+  width: 32px; height: 32px; border-radius: 4px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; transition: border-color 0.2s;
+}
+.cal-nav:hover { border-color: var(--gold); color: var(--gold); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-day-name { text-align: center; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-subtle); padding: 8px 0; }
+.cal-day {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  font-size: 0.82rem; color: rgba(255,255,255,0.6);
+  border-radius: 4px; cursor: pointer; transition: all 0.15s;
+  border: 1px solid transparent; position: relative;
+}
+.cal-day:hover:not(.empty):not(.past) { background: var(--card2); color: var(--white); }
+.cal-day.has-slot::after { content: ''; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+.cal-day.selected { background: var(--gold); color: var(--black) !important; font-weight: 600; border-color: var(--gold); }
+.cal-day.today { color: var(--gold); font-weight: 600; }
+.cal-day.past { opacity: 0.25; cursor: default; }
+.cal-day.empty { cursor: default; }
+.bk-slots { padding: 32px 36px; }
+.slots-title {
+  font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim);
+  margin-bottom: 20px; font-weight: 500;
+}
+.slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 24px; }
+.slot-btn {
+  background: var(--dark); border: 1px solid var(--border);
+  color: var(--white); padding: 12px 8px; border-radius: 4px;
+  font-size: 0.82rem; font-weight: 500;
+  cursor: pointer; transition: all 0.15s; font-family: 'Inter', sans-serif;
+  text-align: center;
+}
+.slot-btn:hover { border-color: var(--border-gold); color: var(--gold); }
+.slot-btn.selected { background: var(--gold); color: var(--black); border-color: var(--gold); font-weight: 600; }
+.slot-btn.unavailable { opacity: 0.25; cursor: default; }
+.bk-confirm { padding: 0 36px 32px; border-top: 1px solid var(--border); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.bk-summary { font-size: 0.85rem; color: var(--text-dim); }
+.bk-summary strong { color: var(--white); display: block; font-size: 0.9rem; margin-bottom: 4px; }
+
+/* ─── FAQ ─── */
+.faq { background: var(--gold); padding: 100px 48px; }
+.faq-inner { max-width: 860px; margin: 0 auto; }
+.faq-header { text-align: center; margin-bottom: 64px; }
+.faq-header .eyebrow { color: rgba(0,0,0,0.45); }
+.faq-header .display { font-size: clamp(2.4rem, 5vw, 3.8rem); color: var(--black); margin-bottom: 16px; }
+.faq-header p { color: rgba(0,0,0,0.6); font-size: 0.92rem; line-height: 1.7; max-width: 500px; margin: 0 auto 28px; }
+.faq-header p strong { color: var(--black); }
+.faq-perks { display: flex; gap: 32px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
+.faq-perk { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 500; color: var(--black); }
+.faq-perk-icon { font-size: 1.3rem; }
+.faq-contact-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 2px solid rgba(0,0,0,0.3); color: var(--black);
+  padding: 12px 28px; border-radius: 4px; font-size: 0.78rem;
+  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none; transition: all 0.2s;
+  margin-bottom: 52px; display: block; width: fit-content; margin: 0 auto 52px;
+}
+.faq-contact-link:hover { background: var(--black); color: var(--gold); border-color: var(--black); }
+.faq-list { display: flex; flex-direction: column; gap: 10px; }
+.faq-item { background: rgba(255,255,255,0.65); border-radius: 6px; overflow: hidden; transition: background 0.2s; }
+.faq-item.open { background: var(--white); }
+.faq-q {
+  width: 100%; background: none; border: none;
+  padding: 20px 24px; display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; font-family: 'Inter', sans-serif; font-size: 0.92rem; font-weight: 500;
+  color: var(--black); text-align: left; gap: 16px;
+}
+.faq-arr { font-size: 1rem; flex-shrink: 0; transition: transform 0.3s; color: var(--black); }
+.faq-item.open .faq-arr { transform: rotate(180deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+.faq-item.open .faq-a { max-height: 300px; }
+.faq-a p { padding: 0 24px 22px; font-size: 0.9rem; color: #444; line-height: 1.75; }
+.faq-a p strong { color: var(--black); }
+
+/* ─── CONTACT ─── */
+.contact { background: var(--black); padding: 100px 48px; }
+.contact-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.contact-text .display { font-size: clamp(2.4rem, 5vw, 3.8rem); color: var(--white); margin-bottom: 24px; }
+.contact-text p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.8; margin-bottom: 40px; }
+.contact-info { display: flex; flex-direction: column; gap: 20px; margin-bottom: 36px; }
+.contact-row { display: flex; align-items: flex-start; gap: 14px; }
+.contact-row-icon { color: var(--gold); font-size: 1rem; margin-top: 2px; flex-shrink: 0; }
+.contact-row-content { font-size: 0.88rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
+.contact-row-content a { color: rgba(255,255,255,0.65); text-decoration: none; }
+.contact-row-content a:hover { color: var(--gold); }
+.contact-form { display: flex; flex-direction: column; gap: 16px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-field { display: flex; flex-direction: column; gap: 8px; }
+.form-field label { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); }
+.form-input {
+  background: var(--card); border: 1px solid var(--border);
+  color: var(--white); padding: 13px 16px; border-radius: 4px;
+  font-family: 'Inter', sans-serif; font-size: 0.88rem;
+  transition: border-color 0.2s;
+}
+.form-input:focus { outline: none; border-color: var(--gold); }
+.form-input::placeholder { color: rgba(255,255,255,0.2); }
+textarea.form-input { resize: vertical; min-height: 110px; }
+.form-submit { margin-top: 4px; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--black); border-top: 1px solid var(--border);
+  padding: 72px 48px 36px;
+}
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 56px; }
+.footer-brand { }
+.footer-brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 400; color: var(--white); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.footer-brand-name span { color: var(--gold); }
+.footer-brand p { color: var(--text-dim); font-size: 0.85rem; line-height: 1.7; max-width: 280px; }
+.footer-col h5 { color: var(--gold); font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 20px; font-weight: 500; }
+.footer-col a { display: block; color: rgba(255,255,255,0.45); font-size: 0.84rem; text-decoration: none; margin-bottom: 10px; transition: color 0.2s; }
+.footer-col a:hover { color: var(--white); }
+.footer-col p { color: rgba(255,255,255,0.4); font-size: 0.83rem; line-height: 1.7; }
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+}
+.footer-copy { color: rgba(255,255,255,0.25); font-size: 0.78rem; }
+.footer-socials { display: flex; gap: 20px; }
+.social-link { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.06em; transition: color 0.2s; display: flex; align-items: center; gap: 6px; }
+.social-link:hover { color: var(--gold); }
+.social-link svg { width: 16px; height: 16px; fill: currentColor; }
+.footer-admin-link { text-align: center; margin-top: 28px; }
+.footer-admin-link a { color: rgba(255,255,255,0.18); font-size: 0.72rem; text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s; }
+.footer-admin-link a:hover { color: var(--gold); }
+
+/* ─── TOP BTN ─── */
+.top-btn {
+  position: fixed; bottom: 28px; right: 28px;
+  width: 48px; height: 48px; border-radius: 4px;
+  background: var(--gold); color: var(--black);
+  border: none; cursor: pointer;
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  z-index: 50; box-shadow: 0 4px 24px rgba(212,168,71,0.3);
+  transition: transform 0.2s, background 0.2s;
+}
+.top-btn:hover { transform: translateY(-2px); background: var(--gold-light); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero { padding: 100px 24px 120px; }
+  .hero-stats { gap: 28px; flex-wrap: wrap; }
+  .about-strip { grid-template-columns: 1fr; gap: 48px; padding: 72px 24px; }
+  .services { padding: 72px 24px; }
+  .services-grid { grid-template-columns: 1fr; max-width: 500px; }
+  .quote-block { padding: 72px 24px; }
+  .comfort { padding: 72px 24px; }
+  .comfort-inner { grid-template-columns: 1fr; gap: 48px; }
+  .pricing { padding: 72px 24px; }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+  .pricing-card.featured { transform: none; }
+  .booking { padding: 72px 24px; }
+  .booking-body { grid-template-columns: 1fr; }
+  .bk-calendar { border-right: none; border-bottom: 1px solid var(--border); }
+  .booking-top { padding: 20px; }
+  .faq { padding: 72px 24px; }
+  .contact { padding: 72px 24px; }
+  .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+  footer { padding: 56px 24px 32px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .bk-confirm { flex-direction: column; align-items: flex-start; }
+  .form-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 500px) {
+  .hero h1 { font-size: 3rem; }
+  .hero-stats { display: none; }
+  .footer-top { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { *, .marquee-track { animation: none !important; transition: none !important; } }
+
+/* ═══════════════════════════ ADMIN ═══════════════════════════ */
+.admin-overlay {
+  display: none; position: fixed; inset: 0; z-index: 500;
+  background: rgba(8,8,8,0.85); backdrop-filter: blur(6px);
+  align-items: center; justify-content: center; padding: 24px;
+}
+.admin-overlay.open { display: flex; }
+.admin-login-box {
+  background: var(--dark2); border: 1px solid var(--border-gold);
+  border-radius: 8px; padding: 44px 36px; width: 100%; max-width: 380px;
+  position: relative;
+}
+.admin-login-box .eyebrow { text-align: center; }
+.admin-login-box h2 { font-family:'Cormorant Garamond', serif; font-weight:400; font-size: 1.8rem; text-align:center; margin-bottom: 28px; color: var(--white); }
+.admin-close { position: absolute; top: 16px; right: 16px; background: none; border: none; color: var(--text-dim); font-size: 1.1rem; cursor: pointer; padding: 6px; }
+.admin-close:hover { color: var(--gold); }
+.admin-login-box .form-field { margin-bottom: 18px; }
+.admin-error { color: #e88; font-size: 0.8rem; margin: -8px 0 16px; display: none; }
+.admin-error.show { display: block; }
+.admin-hint { color: var(--text-subtle); font-size: 0.72rem; text-align: center; margin-top: 18px; line-height: 1.6; }
+
+/* ── Admin shell ── */
+.admin-shell {
+  display: none; position: fixed; inset: 0; z-index: 400;
+  background: var(--dark); overflow-y: auto;
+}
+.admin-shell.open { display: block; }
+.admin-topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px; height: 68px;
+  background: rgba(8,8,8,0.95); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.admin-topbar-brand { display: flex; align-items: center; gap: 10px; font-family:'Cormorant Garamond', serif; font-size: 1.2rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.admin-topbar-brand span { color: var(--gold); }
+.admin-topbar-actions { display: flex; align-items: center; gap: 18px; }
+.admin-back-link { color: var(--text-dim); font-size: 0.78rem; text-decoration: none; letter-spacing: 0.05em; transition: color 0.2s; }
+.admin-back-link:hover { color: var(--white); }
+.admin-logout-btn {
+  background: transparent; border: 1px solid rgba(255,255,255,0.2); color: var(--white);
+  padding: 8px 18px; border-radius: 4px; font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: all 0.2s;
+}
+.admin-logout-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+.admin-body { max-width: 1180px; margin: 0 auto; padding: 40px 32px 100px; }
+.admin-header-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 36px; flex-wrap: wrap; }
+.admin-header-row h1 { font-family:'Cormorant Garamond', serif; font-weight: 300; font-size: 2.4rem; }
+.admin-header-row p { color: var(--text-dim); font-size: 0.88rem; margin-top: 6px; }
+
+.admin-tabs { display: flex; gap: 6px; margin-bottom: 32px; border-bottom: 1px solid var(--border); }
+.admin-tab {
+  background: none; border: none; color: var(--text-dim); cursor: pointer;
+  padding: 12px 18px; font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 500;
+  letter-spacing: 0.04em; border-bottom: 2px solid transparent; transition: all 0.2s; position: relative;
+}
+.admin-tab:hover { color: var(--white); }
+.admin-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+.admin-tab-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--gold); color: var(--black); font-size: 0.65rem; font-weight: 700;
+  min-width: 17px; height: 17px; border-radius: 9px; padding: 0 5px; margin-left: 6px; vertical-align: middle;
+}
+
+.admin-panel { display: none; }
+.admin-panel.active { display: block; }
+
+.admin-stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 40px; }
+.admin-stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 22px 20px; }
+.admin-stat-card .num { font-family:'Cormorant Garamond', serif; font-size: 2.1rem; color: var(--gold); display:block; line-height:1; }
+.admin-stat-card .lbl { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); margin-top: 8px; display:block; }
+
+/* ── Availability manager ── */
+.admin-avail-layout { display: grid; grid-template-columns: 360px 1fr; gap: 28px; align-items: start; }
+.admin-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+.admin-card-head { padding: 20px 24px; border-bottom: 1px solid var(--border); }
+.admin-card-head h3 { font-family:'Cormorant Garamond', serif; font-weight:500; font-size: 1.25rem; }
+.admin-card-head p { color: var(--text-dim); font-size: 0.8rem; margin-top: 4px; }
+.admin-card-body { padding: 24px; }
+
+.admin-day-detail-empty { color: var(--text-subtle); font-size: 0.85rem; text-align: center; padding: 60px 20px; line-height: 1.7; }
+.admin-day-detail-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
+.admin-day-detail-sub { color: var(--text-dim); font-size: 0.78rem; margin-bottom: 20px; }
+.admin-day-toggle-row { display: flex; align-items: center; justify-content: space-between; background: var(--card2); border-radius: 6px; padding: 12px 16px; margin-bottom: 20px; }
+.admin-day-toggle-row span { font-size: 0.82rem; font-weight: 500; }
+
+.admin-switch { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+.admin-switch input { opacity: 0; width: 0; height: 0; }
+.admin-switch-track { position: absolute; inset: 0; background: rgba(255,255,255,0.15); border-radius: 11px; cursor: pointer; transition: background 0.2s; }
+.admin-switch-track::before { content: ''; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: var(--white); border-radius: 50%; transition: transform 0.2s; }
+.admin-switch input:checked + .admin-switch-track { background: var(--gold); }
+.admin-switch input:checked + .admin-switch-track::before { transform: translateX(18px); background: var(--black); }
+
+.admin-slots-edit-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+.admin-slot-chip {
+  background: var(--dark); border: 1px solid var(--border); color: var(--text-dim);
+  padding: 10px 6px; border-radius: 4px; font-size: 0.78rem; text-align: center;
+  cursor: pointer; transition: all 0.15s; user-select: none;
+}
+.admin-slot-chip.on { background: var(--gold); color: var(--black); border-color: var(--gold); font-weight: 600; }
+.admin-slot-chip:hover:not(.on) { border-color: var(--border-gold); color: var(--gold); }
+
+.admin-bulk-row { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.admin-mini-btn {
+  background: transparent; border: 1px solid rgba(255,255,255,0.2); color: var(--text-dim);
+  padding: 8px 14px; border-radius: 4px; font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.04em; cursor: pointer; transition: all 0.2s; text-transform: uppercase;
+}
+.admin-mini-btn:hover { border-color: var(--gold); color: var(--gold); }
+.admin-mini-btn.primary { background: var(--gold); border-color: var(--gold); color: var(--black); }
+.admin-mini-btn.primary:hover { background: var(--gold-light); }
+.admin-mini-btn.danger:hover { border-color: #c66; color: #e88; }
+
+.admin-save-toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--gold); color: var(--black); padding: 12px 24px; border-radius: 4px;
+  font-size: 0.8rem; font-weight: 600; z-index: 600; opacity: 0; pointer-events: none;
+  transition: all 0.25s;
+}
+.admin-save-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── Requests list ── */
+.admin-filter-row { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.admin-filter-btn {
+  background: var(--card); border: 1px solid var(--border); color: var(--text-dim);
+  padding: 8px 16px; border-radius: 20px; font-size: 0.74rem; font-weight: 500;
+  cursor: pointer; transition: all 0.2s;
+}
+.admin-filter-btn.active { background: var(--gold); border-color: var(--gold); color: var(--black); }
+.admin-filter-btn:hover:not(.active) { border-color: var(--border-gold); color: var(--gold); }
+
+.admin-req-list { display: flex; flex-direction: column; gap: 10px; }
+.admin-req-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px 22px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.admin-req-main { flex: 1; min-width: 220px; }
+.admin-req-top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+.admin-req-name { font-weight: 600; font-size: 0.92rem; }
+.admin-req-type { font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 10px; background: rgba(212,168,71,0.15); color: var(--gold); }
+.admin-req-meta { color: var(--text-dim); font-size: 0.8rem; line-height: 1.6; }
+.admin-req-msg { color: rgba(255,255,255,0.55); font-size: 0.82rem; margin-top: 8px; line-height: 1.6; max-width: 600px; }
+.admin-req-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.admin-status-pill { font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 12px; border-radius: 12px; font-weight: 600; border: none; cursor: pointer; }
+.admin-status-pill.pendente { background: rgba(212,168,71,0.18); color: var(--gold); }
+.admin-status-pill.contactado { background: rgba(100,160,255,0.15); color: #7fb0ff; }
+.admin-status-pill.concluido { background: rgba(110,200,140,0.15); color: #7cd99a; }
+.admin-req-del { background: none; border: none; color: var(--text-subtle); cursor: pointer; font-size: 0.95rem; padding: 4px 6px; transition: color 0.2s; }
+.admin-req-del:hover { color: #e88; }
+.admin-empty-state { text-align: center; padding: 80px 20px; color: var(--text-subtle); }
+.admin-empty-state .ic { font-size: 2.4rem; display: block; margin-bottom: 16px; opacity: 0.5; }
+.admin-loading { text-align: center; padding: 60px 20px; color: var(--text-dim); font-size: 0.85rem; }
+
+@media (max-width: 900px) {
+  .admin-avail-layout { grid-template-columns: 1fr; }
+  .admin-stats-row { grid-template-columns: 1fr 1fr; }
+  .admin-body { padding: 28px 18px 80px; }
+  .admin-topbar { padding: 0 18px; }
+}
+@media (max-width: 480px) {
+  .admin-topbar-brand { font-size: 0.95rem; }
+  .admin-back-link { font-size: 0.7rem; }
+  .admin-logout-btn { padding: 8px 12px; font-size: 0.68rem; }
+  .admin-header-row h1 { font-size: 1.9rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="mainNav">
+  <a href="#" class="nav-brand">
+    <span class="nav-brand-key">🗝</span>
+    <span class="nav-brand-name">Goldkey</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#precario">Preçário</a></li>
+    <li><a href="#reservas">Agendamento</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#reservas" class="nav-cta">Reservar</a></li>
+  </ul>
+  <button class="hamburger" onclick="openMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE OVERLAY -->
+<div class="mobile-overlay" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMenu()">✕</button>
+  <a href="#servicos" onclick="closeMenu()">Serviços</a>
+  <a href="#precario" onclick="closeMenu()">Preçário</a>
+  <a href="#reservas" onclick="closeMenu()">Agendamento</a>
+  <a href="#faq" onclick="closeMenu()">FAQ</a>
+  <a href="#contacto" onclick="closeMenu()">Contacto</a>
+  <a href="#reservas" onclick="closeMenu()" style="color:var(--gold)">Reservar Agora →</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Luanda · Angola · Chauffeur & Valet</span>
+    <h1 class="display">
+      Elevamos A<br>
+      <em>Experiência</em><br>
+      De Bem Receber
+    </h1>
+    <p class="hero-sub">Serviços premium de Chauffeur e Valet para eventos de excelência, empresas e ocasiões especiais. Discrição, elegância e pontualidade em cada detalhe.</p>
+    <div class="hero-btns">
+      <a href="#reservas" class="btn-primary">Agendar Online</a>
+      <a href="#servicos" class="btn-secondary">Conhecer Os Serviços</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <span class="stat-num">500+</span>
+      <span class="stat-label">Eventos Realizados</span>
+    </div>
+    <div>
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Clientes Satisfeitos</span>
+    </div>
+    <div>
+      <span class="stat-num">24/7</span>
+      <span class="stat-label">Disponibilidade</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Chauffeur Executivo</span>
+    <span>Valet Premium</span>
+    <span>Motoristas Profissionais</span>
+    <span>Eventos Corporativos</span>
+    <span>Casamentos</span>
+    <span>Privado &amp; Seguro</span>
+    <span>Experiência VIP</span>
+    <span>Pontualidade Garantida</span>
+    <span>Chauffeur Executivo</span>
+    <span>Valet Premium</span>
+    <span>Motoristas Profissionais</span>
+    <span>Eventos Corporativos</span>
+    <span>Casamentos</span>
+    <span>Privado &amp; Seguro</span>
+    <span>Experiência VIP</span>
+    <span>Pontualidade Garantida</span>
+  </div>
+</div>
+
+<!-- ═══ ABOUT STRIP ═══ -->
+<section style="background:var(--dark2); padding:100px 48px;">
+  <div class="about-strip">
+    <div class="about-strip-text">
+      <span class="eyebrow">Sobre A Goldkey</span>
+      <span class="gold-line"></span>
+      <h2 class="display">O Parceiro Certo Para Cada Momento Especial</h2>
+      <p>Nascemos da visão de elevar o padrão de hospitalidade em Angola. A Goldkey combina profissionalismo de elite, atenção ao detalhe e uma cultura de serviço que coloca cada cliente no centro de tudo. Do primeiro contacto à entrega final, garantimos uma experiência que supera as expectativas.</p>
+      <a href="#contacto" class="btn-primary">Falar Connosco</a>
+    </div>
+    <div class="about-nums">
+      <div class="about-num-card">
+        <span class="num">5+</span>
+        <span class="label">Anos de Experiência</span>
+      </div>
+      <div class="about-num-card">
+        <span class="num">50+</span>
+        <span class="label">Clientes VIP</span>
+      </div>
+      <div class="about-num-card">
+        <span class="num">15+</span>
+        <span class="label">Motoristas Treinados</span>
+      </div>
+      <div class="about-num-card">
+        <span class="num">∞</span>
+        <span class="label">Compromisso</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="services" id="servicos">
+  <div class="services-header">
+    <span class="eyebrow">O Que Oferecemos</span>
+    <h2 class="display">Dois Serviços,<br>Uma Excelência</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon-wrap">🚗</div>
+      <h3>Chauffeur</h3>
+      <p>Condução executiva, garantindo transporte cómodo, seguro e discreto para clientes, empresários, eventos corporativos e muito mais. O motorista ideal para cada ocasião.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon-wrap">🎫</div>
+      <h3>Valet</h3>
+      <p>Receção, estacionamento e entrega de viaturas com máxima eficiência. Proporcionamos maior comodidade, organização e uma experiência genuinamente premium aos seus convidados.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ QUOTE ═══ -->
+<section class="quote-block">
+  <span class="eyebrow" style="color:var(--gold-dark)">A Nossa Promessa</span>
+  <p class="quote-big">"Desfrute de conforto com nossos serviços, perfeitos para eventos especiais ou para transformar um dia comum em algo verdadeiramente extraordinário."</p>
+  <div class="quote-attrs">
+    <span class="attr-pill">Motoristas Profissionais</span>
+    <span class="attr-pill">Responsabilidade</span>
+    <span class="attr-pill">Pontualidade</span>
+    <span class="attr-pill">Experiência Comprovada</span>
+    <span class="attr-pill">Discrição Total</span>
+  </div>
+  <a href="#reservas" class="btn-primary">Fazer Uma Reserva</a>
+</section>
+
+<!-- ═══ COMFORT ═══ -->
+<section class="comfort">
+  <div class="comfort-inner">
+    <div class="comfort-text">
+      <span class="eyebrow">Comodidade Sem Esforço</span>
+      <span class="gold-line"></span>
+      <h2 class="display">Serviço Impecável,<br>Conforto Absoluto</h2>
+      <p>Cada detalhe do nosso serviço é cuidadosamente planeado para proporcionar uma experiência superior. Atuamos com profissionalismo, organização e atenção personalizada, garantindo conforto, fluidez e tranquilidade em todas as etapas.</p>
+      <a href="#reservas" class="btn-primary">Reserve Agora</a>
+    </div>
+    <div class="comfort-pillars">
+      <div class="comfort-pillar">
+        <span class="pillar-icon">📍</span>
+        <div class="pillar-text">
+          <h4>Localização Precisa</h4>
+          <p>Localize rapidamente o seu veículo no parque com o nosso sistema organizado de valet.</p>
+        </div>
+      </div>
+      <div class="comfort-pillar">
+        <span class="pillar-icon">🛡️</span>
+        <div class="pillar-text">
+          <h4>Privado e Seguro</h4>
+          <p>Total discrição e segurança garantidas em cada serviço, para clientes e viaturas.</p>
+        </div>
+      </div>
+      <div class="comfort-pillar">
+        <span class="pillar-icon">⭐</span>
+        <div class="pillar-text">
+          <h4>Padrão de Excelência</h4>
+          <p>Serviço de primeira a preços competitivos, sem comprometer a qualidade premium.</p>
+        </div>
+      </div>
+      <div class="comfort-pillar">
+        <span class="pillar-icon">🕐</span>
+        <div class="pillar-text">
+          <h4>Sempre Pontual</h4>
+          <p>O tempo dos nossos clientes é sagrado. Pontualidade é um compromisso, não uma opção.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══ -->
+<section class="pricing" id="precario">
+  <div class="pricing-header">
+    <span class="eyebrow">Preçário</span>
+    <h2 class="display">Escolha O Plano<br>Ideal Para Si</h2>
+  </div>
+  <div class="pricing-grid">
+
+    <!-- GOLD -->
+    <div class="pricing-card">
+      <p class="plan-name">Gold</p>
+      <div class="plan-underline"></div>
+      <p class="plan-desc">Ideal para <strong>eventos de pequena dimensão</strong>, com serviço profissional, organizado e personalizado.</p>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><span class="chk">✓</span><span>(2) Motoristas Profissionais</span></li>
+        <li><span class="chk">✓</span><span>(1) Rececionista</span></li>
+        <li><span class="chk">✓</span><span>Sempre Pontual</span></li>
+        <li><span class="chk">✓</span><span>Privado E Seguro</span></li>
+        <li class="off"><span class="chk">✓</span><span>Experiência VIP</span></li>
+      </ul>
+      <a href="#contacto" class="btn-primary">Consultar Agora</a>
+    </div>
+
+    <!-- GOLD PREMIUM -->
+    <div class="pricing-card featured">
+      <span class="featured-badge">Mais Popular</span>
+      <p class="plan-name">Gold Premium</p>
+      <div class="plan-underline"></div>
+      <p class="plan-desc">Indicado para <strong>eventos de média dimensão</strong>, com maior volume de convidados e necessidade de agilidade operacional.</p>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><span class="chk">✓</span><span>(3) Motoristas Profissionais</span></li>
+        <li><span class="chk">✓</span><span>(1) Rececionista</span></li>
+        <li><span class="chk">✓</span><span>Sempre Pontual</span></li>
+        <li><span class="chk">✓</span><span>Experiência VIP</span></li>
+        <li><span class="chk">✓</span><span>Privado E Seguro</span></li>
+      </ul>
+      <a href="#contacto" class="btn-primary">Consultar Agora</a>
+    </div>
+
+    <!-- GOLD VIP -->
+    <div class="pricing-card">
+      <p class="plan-name">Gold VIP</p>
+      <div class="plan-underline"></div>
+      <p class="plan-desc">Recomendado para <strong>eventos de grande dimensão e alto padrão</strong>, onde a excelência, a rapidez e a coordenação são fundamentais.</p>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><span class="chk">✓</span><span>(4) Motoristas Profissionais</span></li>
+        <li><span class="chk">✓</span><span>(2) Rececionistas</span></li>
+        <li><span class="chk">✓</span><span>Sempre Pontual</span></li>
+        <li><span class="chk">✓</span><span>Experiência VIP</span></li>
+        <li><span class="chk">✓</span><span>Privado E Seguro</span></li>
+      </ul>
+      <a href="#contacto" class="btn-primary">Consultar Agora</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ BOOKING ═══ -->
+<section class="booking" id="reservas">
+  <div class="booking-header">
+    <span class="eyebrow">Agendamento Online</span>
+    <h2 class="display">Faça Uma Reserva</h2>
+    <p>Selecione os seus dados e faremos o possível para garantir a melhor experiência para o seu evento.</p>
+  </div>
+
+  <div class="booking-card">
+    <!-- Top filters -->
+    <div class="booking-top">
+      <div class="bk-field">
+        <label>Tamanho do Grupo</label>
+        <div class="bk-select-wrap">
+          <select class="bk-select" id="groupSize">
+            <option>2 pessoas</option>
+            <option>3 – 5 pessoas</option>
+            <option>6 – 10 pessoas</option>
+            <option>10 – 20 pessoas</option>
+            <option>Mais de 20</option>
+          </select>
+        </div>
+      </div>
+      <div class="bk-field">
+        <label>Tipo de Serviço</label>
+        <div class="bk-select-wrap">
+          <select class="bk-select" id="serviceType">
+            <option>Chauffeur</option>
+            <option>Valet</option>
+            <option>Chauffeur + Valet</option>
+          </select>
+        </div>
+      </div>
+      <div class="bk-field">
+        <label>Plano</label>
+        <div class="bk-select-wrap">
+          <select class="bk-select" id="planType">
+            <option>Gold</option>
+            <option>Gold Premium</option>
+            <option>Gold VIP</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Calendar + Slots -->
+    <div class="booking-body">
+      <div class="bk-calendar">
+        <div class="cal-header">
+          <button class="cal-nav" onclick="prevMonth()">‹</button>
+          <span class="cal-month" id="calMonth">Junho 2026</span>
+          <button class="cal-nav" onclick="nextMonth()">›</button>
+        </div>
+        <div class="cal-grid" id="calGrid">
+          <!-- rendered by JS -->
+        </div>
+      </div>
+      <div class="bk-slots">
+        <p class="slots-title" id="slotsTitle">Selecione uma data para ver disponibilidade</p>
+        <div class="slots-grid" id="slotsGrid" style="display:none;"></div>
+        <div id="slotsEmpty" style="color:var(--text-dim);font-size:0.85rem;line-height:1.7;display:none;">
+          Sem disponibilidade neste dia.<br>Por favor escolha outro.
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirm bar -->
+    <div class="bk-confirm">
+      <div class="bk-summary">
+        <strong id="summaryText">Nenhuma data seleccionada</strong>
+        <span id="summaryDetails">Escolha uma data e horário para continuar</span>
+      </div>
+      <a href="https://wa.me/244975539696" target="_blank" class="btn-primary" id="bookBtn">Confirmar via WhatsApp →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <span class="eyebrow">Perguntas Frequentes</span>
+      <h2 class="display">Suas Perguntas,<br>Respondidas</h2>
+      <p>Prontos para esclarecer todas as suas dúvidas com rapidez, transparência e profissionalismo. A nossa lista de <strong>perguntas frequentes</strong> responde de forma clara e eficiente.</p>
+      <div class="faq-perks">
+        <span class="faq-perk"><span class="faq-perk-icon">📍</span> Localização rápida no parque</span>
+        <span class="faq-perk"><span class="faq-perk-icon">💰</span> Serviço de primeira a ótimos preços</span>
+      </div>
+      <a href="#contacto" class="faq-contact-link">Entre Em Contacto</a>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open" onclick="toggleFaq(this)">
+        <button class="faq-q">Como Faço Para Adquirir Os Vossos Serviços? <span class="faq-arr">↑</span></button>
+        <div class="faq-a"><p>Pode entrar em contacto connosco através do nosso número telefónico, WhatsApp ou endereço de e-mail. A nossa equipa estará disponível para compreender as suas necessidades e apresentar a melhor solução para o seu evento.</p></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <button class="faq-q">Que Tipo De Eventos Vocês Atendem? <span class="faq-arr">↓</span></button>
+        <div class="faq-a"><p>Prestamos serviços para diversos tipos de eventos, incluindo aniversários, pedidos especiais, casamentos, eventos corporativos, conferências, lançamentos de marcas, entre outros. Adaptamos a nossa operação de acordo com o perfil e a dimensão de cada evento.</p></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <button class="faq-q">Os Motoristas São Treinados Profissionalmente? <span class="faq-arr">↓</span></button>
+        <div class="faq-a"><p>Sim. Todos os nossos motoristas são profissionais experientes, criteriosamente selecionados e treinados para atuar com elevado padrão de segurança, discrição, cortesia e eficiência, garantindo uma experiência de excelência aos convidados.</p></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <button class="faq-q">Vocês Oferecem Serviços Para Reserva Em Grupo? <span class="faq-arr">↓</span></button>
+        <div class="faq-a"><p>Sim. Dispomos de soluções personalizadas para reservas em grupo, adequadas a eventos de diferentes dimensões, assegurando organização, fluidez e um serviço coordenado do início ao fim.</p></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <button class="faq-q">Com Quanta Antecedência Devo Reservar O Serviço? <span class="faq-arr">↓</span></button>
+        <div class="faq-a"><p>Recomendamos que a reserva seja realizada com, no mínimo, <strong>uma semana de antecedência</strong>, de forma a permitir o planeamento adequado e a entrega de um serviço totalmente personalizado e alinhado às necessidades do evento.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="contact" id="contacto">
+  <div class="contact-inner">
+    <div class="contact-text">
+      <span class="eyebrow">Contacte-Nos</span>
+      <span class="gold-line"></span>
+      <h2 class="display">Fale Connosco</h2>
+      <p>Estamos prontos para transformar o seu evento numa experiência inesquecível. Entre em contacto e receba uma proposta personalizada.</p>
+      <div class="contact-info">
+        <div class="contact-row">
+          <span class="contact-row-icon">✉</span>
+          <div class="contact-row-content">
+            <a href="mailto:geral@goldkey.co.ao">geral@goldkey.co.ao</a><br>
+            <a href="mailto:comercial@goldkey.co.ao">comercial@goldkey.co.ao</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <span class="contact-row-icon">📞</span>
+          <div class="contact-row-content">
+            <a href="tel:+244975539696">(244) 975 539 696</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <span class="contact-row-icon">📍</span>
+          <div class="contact-row-content">Bº Projecto Nova Vida, Rua 29, casa n.º 492,<br>Luanda, Angola</div>
+        </div>
+      </div>
+      <a href="https://wa.me/244975539696" target="_blank" class="btn-primary">💬 Contactar Via WhatsApp</a>
+    </div>
+    <div>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-field">
+            <label>Nome</label>
+            <input class="form-input" type="text" placeholder="O seu nome">
+          </div>
+          <div class="form-field">
+            <label>Empresa</label>
+            <input class="form-input" type="text" placeholder="Empresa (opcional)">
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Email</label>
+          <input class="form-input" type="email" placeholder="email@exemplo.com">
+        </div>
+        <div class="form-field">
+          <label>Tipo de Evento</label>
+          <input class="form-input" type="text" placeholder="Ex: Casamento, Evento Corporativo...">
+        </div>
+        <div class="form-field">
+          <label>Mensagem</label>
+          <textarea class="form-input" placeholder="Descreva o seu evento e necessidades..."></textarea>
+        </div>
+        <div class="form-submit">
+          <button class="btn-primary" onclick="submitForm()" style="width:100%;justify-content:center;">Enviar Mensagem →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-brand-name"><span>🗝</span> Goldkey</div>
+      <p>Serviços premium de Chauffeur e Valet em Luanda, Angola. Excelência, discrição e pontualidade em cada detalhe.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Sobre Nós</h5>
+      <a href="#">Nossa História</a>
+      <a href="#">Testemunhos</a>
+      <a href="#">A Nossa Equipa</a>
+    </div>
+    <div class="footer-col">
+      <h5>Serviços</h5>
+      <a href="#servicos">Chauffeur</a>
+      <a href="#servicos">Valet</a>
+      <a href="#precario">Preçário</a>
+      <a href="#reservas">Agendamento</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contacto</h5>
+      <p>geral@goldkey.co.ao<br>comercial@goldkey.co.ao<br>(244) 975 539 696<br><br>Luanda, Angola</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">©2026 – Goldkey | Todos Os Direitos Reservados.</span>
+    <div class="footer-socials">
+      <a href="#" class="social-link">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        Facebook
+      </a>
+      <a href="#" class="social-link">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" style="fill:none;stroke:currentColor;stroke-width:2"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" style="stroke:currentColor;stroke-width:2"/></svg>
+        Instagram
+      </a>
+      <a href="#" class="social-link">
+        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="#" class="social-link">TikTok</a>
+    </div>
+  </div>
+  <div class="footer-admin-link">
+    <a href="#" onclick="openAdminLogin();return false;">Acesso Administrativo</a>
+  </div>
+</footer>
+
+<button class="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">TOP</button>
+
+<!-- ═══ ADMIN LOGIN MODAL ═══ -->
+<div class="admin-overlay" id="adminLoginOverlay">
+  <div class="admin-login-box">
+    <button class="admin-close" onclick="closeAdminLogin()">✕</button>
+    <span class="eyebrow" style="text-align:center;display:block;">Goldkey</span>
+    <h2>Acesso Administrativo</h2>
+    <div class="form-field">
+      <label>Palavra-passe</label>
+      <input class="form-input" type="password" id="adminPasswordInput" placeholder="••••••••" onkeydown="if(event.key==='Enter')attemptAdminLogin()">
+    </div>
+    <p class="admin-error" id="adminLoginError">Palavra-passe incorrecta. Tente novamente.</p>
+    <button class="btn-primary" style="width:100%;justify-content:center;" onclick="attemptAdminLogin()">Entrar →</button>
+    <p class="admin-hint">Área reservada à gestão da Goldkey.<br>Para acesso, contacte a administração.</p>
+  </div>
+</div>
+
+<!-- ═══ ADMIN SHELL ═══ -->
+<div class="admin-shell" id="adminShell">
+  <div class="admin-topbar">
+    <div class="admin-topbar-brand"><span>🗝</span> Goldkey Admin</div>
+    <div class="admin-topbar-actions">
+      <a href="#" class="admin-back-link" onclick="closeAdminShell();return false;">← Voltar ao site</a>
+      <button class="admin-logout-btn" onclick="adminLogout()">Sair</button>
+    </div>
+  </div>
+
+  <div class="admin-body">
+    <div class="admin-header-row">
+      <div>
+        <h1 class="display">Painel de Gestão</h1>
+        <p>Faça a gestão da disponibilidade de agendamento e dos pedidos recebidos.</p>
+      </div>
+    </div>
+
+    <div class="admin-stats-row" id="adminStatsRow">
+      <div class="admin-stat-card"><span class="num" id="statDiasAbertos">–</span><span class="lbl">Dias Disponíveis (mês)</span></div>
+      <div class="admin-stat-card"><span class="num" id="statPendentes">–</span><span class="lbl">Pedidos Pendentes</span></div>
+      <div class="admin-stat-card"><span class="num" id="statTotal">–</span><span class="lbl">Total de Pedidos</span></div>
+      <div class="admin-stat-card"><span class="num" id="statConcluidos">–</span><span class="lbl">Concluídos</span></div>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchAdminTab('vagas')" id="tabBtnVagas">Vagas &amp; Disponibilidade</button>
+      <button class="admin-tab" onclick="switchAdminTab('pedidos')" id="tabBtnPedidos">Pedidos Recebidos<span class="admin-tab-badge" id="pedidosBadge" style="display:none;">0</span></button>
+    </div>
+
+    <!-- PANEL: VAGAS / DISPONIBILIDADE -->
+    <div class="admin-panel active" id="panelVagas">
+      <div class="admin-avail-layout">
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <h3 id="adminCalMonthLabel">Junho 2026</h3>
+            <p>Clique num dia para gerir os horários</p>
+          </div>
+          <div class="admin-card-body">
+            <div class="cal-header" style="padding:0 0 16px;">
+              <button class="cal-nav" onclick="adminPrevMonth()">‹</button>
+              <span class="cal-month" id="adminCalMonth" style="font-size:0.85rem;"></span>
+              <button class="cal-nav" onclick="adminNextMonth()">›</button>
+            </div>
+            <div class="cal-grid" id="adminCalGrid"></div>
+            <div class="admin-bulk-row">
+              <button class="admin-mini-btn" onclick="adminBulkSetWeekdays(true)">Abrir Dias Úteis</button>
+              <button class="admin-mini-btn danger" onclick="adminBulkSetMonth(false)">Fechar Mês Todo</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <h3>Horários do Dia</h3>
+            <p id="adminDaySub">Selecione uma data no calendário</p>
+          </div>
+          <div class="admin-card-body" id="adminDayBody">
+            <div class="admin-day-detail-empty">Escolha um dia no calendário ao lado para activar ou desactivar horários de atendimento.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: PEDIDOS -->
+    <div class="admin-panel" id="panelPedidos">
+      <div class="admin-filter-row">
+        <button class="admin-filter-btn active" onclick="setReqFilter('todos')" data-f="todos">Todos</button>
+        <button class="admin-filter-btn" onclick="setReqFilter('pendente')" data-f="pendente">Pendentes</button>
+        <button class="admin-filter-btn" onclick="setReqFilter('contactado')" data-f="contactado">Contactados</button>
+        <button class="admin-filter-btn" onclick="setReqFilter('concluido')" data-f="concluido">Concluídos</button>
+      </div>
+      <div class="admin-req-list" id="adminReqList">
+        <div class="admin-loading">A carregar pedidos…</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="admin-save-toast" id="adminToast">Alterações guardadas</div>
+
+<script>
+/* ── MENU ── */
+function openMenu() { document.getElementById('mobileMenu').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); document.body.style.overflow=''; }
+
+/* ── FAQ ── */
+function toggleFaq(item) {
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-arr').textContent = '↓'; });
+  if (!wasOpen) { item.classList.add('open'); item.querySelector('.faq-arr').textContent = '↑'; }
+}
+
+/* ── CALENDAR ── */
+const DAYS = ['dom.','seg.','ter.','qua.','qui.','sex.','sáb.'];
+const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const SLOTS_BASE = ['10:00','10:30','11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00'];
+// Fallback se ainda não houver dados gravados pelo admin (primeira utilização)
+const DEFAULT_AVAIL_DAYS = [1,3,5,8,10,12,15,17,19,22,24,26,29];
+
+let curYear = 2026, curMonth = 5, selectedDate = null, selectedSlot = null;
+let availabilityCache = {}; // { "2026-5": { days: {1:{open:true, slots:{...}}} } }
+
+function availKey(y,m) { return y + '-' + m; }
+
+async function loadAvailability(y, m) {
+  const key = availKey(y,m);
+  if (availabilityCache[key]) return availabilityCache[key];
+  try {
+    const res = await window.storage.get('availability:' + key, true);
+    const data = res ? JSON.parse(res.value) : null;
+    availabilityCache[key] = data || { days: {} };
+  } catch (e) {
+    availabilityCache[key] = { days: {} };
+  }
+  return availabilityCache[key];
+}
+
+function dayIsOpen(monthData, d) {
+  const entry = monthData.days[d];
+  if (entry) return entry.open && Object.values(entry.slots || {}).some(v => v);
+  // sem dado gravado: usa fallback apenas para o mês/ano de demonstração
+  return DEFAULT_AVAIL_DAYS.includes(d);
+}
+
+function getOpenSlotsForDay(monthData, d) {
+  const entry = monthData.days[d];
+  if (entry && entry.slots) return SLOTS_BASE.filter(s => entry.slots[s]);
+  // fallback de demonstração
+  if (DEFAULT_AVAIL_DAYS.includes(d)) {
+    const unavail = ['11:00','13:30'];
+    return SLOTS_BASE.filter(s => !unavail.includes(s));
+  }
+  return [];
+}
+
+async function renderCal() {
+  document.getElementById('calMonth').textContent = MONTHS[curMonth] + ' ' + curYear;
+  const grid = document.getElementById('calGrid');
+  grid.innerHTML = '';
+  DAYS.forEach(d => { const el = document.createElement('div'); el.className='cal-day-name'; el.textContent=d; grid.appendChild(el); });
+  const firstDay = new Date(curYear, curMonth, 1).getDay();
+  const daysInMonth = new Date(curYear, curMonth+1, 0).getDate();
+  const today = new Date();
+  const monthData = await loadAvailability(curYear, curMonth);
+  for (let i=0; i<firstDay; i++) { const el=document.createElement('div'); el.className='cal-day empty'; grid.appendChild(el); }
+  for (let d=1; d<=daysInMonth; d++) {
+    const el = document.createElement('div'); el.className='cal-day';
+    el.textContent = d;
+    const date = new Date(curYear, curMonth, d);
+    if (date < new Date(today.getFullYear(), today.getMonth(), today.getDate())) { el.classList.add('past'); }
+    else {
+      if (dayIsOpen(monthData, d)) el.classList.add('has-slot');
+      if (selectedDate && selectedDate.d===d && selectedDate.m===curMonth && selectedDate.y===curYear) el.classList.add('selected');
+      if (d===today.getDate() && curMonth===today.getMonth() && curYear===today.getFullYear()) el.classList.add('today');
+      el.onclick = () => selectDay(d);
+    }
+    grid.appendChild(el);
+  }
+}
+
+async function selectDay(d) {
+  selectedDate = {d, m: curMonth, y: curYear};
+  selectedSlot = null;
+  await renderCal();
+  await renderSlots();
+  updateSummary();
+}
+
+async function renderSlots() {
+  const grid = document.getElementById('slotsGrid');
+  const empty = document.getElementById('slotsEmpty');
+  const title = document.getElementById('slotsTitle');
+  const monthData = await loadAvailability(selectedDate.y, selectedDate.m);
+  const openSlots = getOpenSlotsForDay(monthData, selectedDate.d);
+  const hasSlots = openSlots.length > 0;
+  title.textContent = `Disponibilidade para ${getDayName()}, ${selectedDate.d} de ${MONTHS[selectedDate.m]}`;
+  grid.style.display = hasSlots ? 'grid' : 'none';
+  empty.style.display = hasSlots ? 'none' : 'block';
+  if (!hasSlots) return;
+  grid.innerHTML = '';
+  SLOTS_BASE.forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'slot-btn';
+    btn.textContent = s;
+    if (!openSlots.includes(s)) { btn.classList.add('unavailable'); btn.disabled=true; }
+    else {
+      btn.onclick = () => selectSlot(s, btn);
+      if (selectedSlot===s) btn.classList.add('selected');
+    }
+    grid.appendChild(btn);
+  });
+}
+
+function selectSlot(slot, btn) {
+  selectedSlot = slot;
+  document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  updateSummary();
+}
+
+function getDayName() {
+  const names = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  return names[new Date(selectedDate.y, selectedDate.m, selectedDate.d).getDay()];
+}
+
+function updateSummary() {
+  const txt = document.getElementById('summaryText');
+  const det = document.getElementById('summaryDetails');
+  const btn = document.getElementById('bookBtn');
+  if (selectedDate && selectedSlot) {
+    txt.textContent = `${selectedDate.d} de ${MONTHS[selectedDate.m]} ${selectedDate.y} — ${selectedSlot}`;
+    det.textContent = document.getElementById('serviceType').value + ' · ' + document.getElementById('planType').value;
+    btn.href = `https://wa.me/244975539696?text=Olá! Quero reservar o serviço de ${document.getElementById('serviceType').value} (plano ${document.getElementById('planType').value}) para ${selectedDate.d} de ${MONTHS[selectedDate.m]} às ${selectedSlot}.`;
+    btn.onclick = () => saveBookingRequest();
+  } else if (selectedDate) {
+    txt.textContent = `${selectedDate.d} de ${MONTHS[selectedDate.m]} ${selectedDate.y}`;
+    det.textContent = 'Selecione um horário para continuar';
+    btn.href = '#reservas';
+    btn.onclick = null;
+  } else {
+    txt.textContent = 'Nenhuma data seleccionada';
+    det.textContent = 'Escolha uma data e horário para continuar';
+    btn.href = 'https://wa.me/244975539696';
+    btn.onclick = null;
+  }
+}
+
+async function saveBookingRequest() {
+  try {
+    const id = 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2,8);
+    const request = {
+      id,
+      kind: 'reserva',
+      status: 'pendente',
+      createdAt: new Date().toISOString(),
+      groupSize: document.getElementById('groupSize').value,
+      serviceType: document.getElementById('serviceType').value,
+      planType: document.getElementById('planType').value,
+      date: `${selectedDate.d} de ${MONTHS[selectedDate.m]} ${selectedDate.y}`,
+      slot: selectedSlot
+    };
+    await window.storage.set('request:' + id, JSON.stringify(request), true);
+  } catch (e) { /* não bloqueia o utilizador caso falhe */ }
+}
+
+function prevMonth() { curMonth--; if(curMonth<0){curMonth=11;curYear--;} renderCal(); }
+function nextMonth() { curMonth++; if(curMonth>11){curMonth=0;curYear++;} renderCal(); }
+
+/* ── FORM ── */
+async function submitForm() {
+  const inputs = document.querySelectorAll('.form-input');
+  const name = inputs[0].value.trim();
+  if (!name) { inputs[0].style.borderColor='#e55'; inputs[0].focus(); return; }
+  try {
+    const id = 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2,8);
+    const request = {
+      id,
+      kind: 'contacto',
+      status: 'pendente',
+      createdAt: new Date().toISOString(),
+      name: inputs[0].value.trim(),
+      company: inputs[1].value.trim(),
+      email: inputs[2].value.trim(),
+      eventType: inputs[3].value.trim(),
+      message: inputs[4].value.trim()
+    };
+    await window.storage.set('request:' + id, JSON.stringify(request), true);
+  } catch (e) { /* segue mesmo se falhar o registo */ }
+  alert('Mensagem enviada! Entraremos em contacto brevemente.');
+  inputs.forEach(i => i.value='');
+}
+
+/* ── INIT ── */
+renderCal();
+
+/* ═══════════════════════════════════════════════════════
+   ADMIN PANEL
+   ═══════════════════════════════════════════════════════ */
+const ADMIN_PASSWORD = 'gamdkey20240';
+const ADMIN_SESSION_KEY = 'goldkey_admin_session';
+
+function openAdminLogin() {
+  if (sessionStorageSafeGet(ADMIN_SESSION_KEY) === 'true') {
+    openAdminShell();
+    return;
+  }
+  document.getElementById('adminLoginOverlay').classList.add('open');
+  document.getElementById('adminLoginError').classList.remove('show');
+  document.getElementById('adminPasswordInput').value = '';
+  setTimeout(() => document.getElementById('adminPasswordInput').focus(), 50);
+}
+function closeAdminLogin() {
+  document.getElementById('adminLoginOverlay').classList.remove('open');
+}
+function attemptAdminLogin() {
+  const val = document.getElementById('adminPasswordInput').value;
+  if (val === ADMIN_PASSWORD) {
+    sessionStorageSafeSet(ADMIN_SESSION_KEY, 'true');
+    closeAdminLogin();
+    openAdminShell();
+  } else {
+    document.getElementById('adminLoginError').classList.add('show');
+  }
+}
+function adminLogout() {
+  sessionStorageSafeSet(ADMIN_SESSION_KEY, '');
+  closeAdminShell();
+}
+// sessionStorage não é suportado em artifacts; usamos uma variável em memória como substituto seguro
+let _memSession = {};
+function sessionStorageSafeGet(k) { return _memSession[k] || null; }
+function sessionStorageSafeSet(k, v) { _memSession[k] = v; }
+
+function openAdminShell() {
+  document.getElementById('adminShell').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  adminCurYear = curYear; adminCurMonth = curMonth;
+  adminSelectedDay = null;
+  renderAdminCal();
+  loadAllRequests();
+}
+function closeAdminShell() {
+  document.getElementById('adminShell').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function showAdminToast(msg) {
+  const t = document.getElementById('adminToast');
+  t.textContent = msg || 'Alterações guardadas';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function switchAdminTab(tab) {
+  document.getElementById('panelVagas').classList.toggle('active', tab==='vagas');
+  document.getElementById('panelPedidos').classList.toggle('active', tab==='pedidos');
+  document.getElementById('tabBtnVagas').classList.toggle('active', tab==='vagas');
+  document.getElementById('tabBtnPedidos').classList.toggle('active', tab==='pedidos');
+}
+
+/* ── ADMIN CALENDAR / AVAILABILITY ── */
+let adminCurYear = 2026, adminCurMonth = 5, adminSelectedDay = null;
+
+async function renderAdminCal() {
+  document.getElementById('adminCalMonth').textContent = MONTHS[adminCurMonth] + ' ' + adminCurYear;
+  document.getElementById('adminCalMonthLabel').textContent = MONTHS[adminCurMonth] + ' ' + adminCurYear;
+  const grid = document.getElementById('adminCalGrid');
+  grid.innerHTML = '';
+  DAYS.forEach(d => { const el = document.createElement('div'); el.className='cal-day-name'; el.textContent=d; grid.appendChild(el); });
+  const firstDay = new Date(adminCurYear, adminCurMonth, 1).getDay();
+  const daysInMonth = new Date(adminCurYear, adminCurMonth+1, 0).getDate();
+  const monthData = await loadAvailability(adminCurYear, adminCurMonth);
+  let openCount = 0;
+  for (let i=0; i<firstDay; i++) { const el=document.createElement('div'); el.className='cal-day empty'; grid.appendChild(el); }
+  for (let d=1; d<=daysInMonth; d++) {
+    const el = document.createElement('div'); el.className='cal-day';
+    el.textContent = d;
+    if (dayIsOpen(monthData, d)) { el.classList.add('has-slot'); openCount++; }
+    if (adminSelectedDay === d) el.classList.add('selected');
+    el.onclick = () => selectAdminDay(d);
+    grid.appendChild(el);
+  }
+  document.getElementById('statDiasAbertos').textContent = openCount;
+}
+
+function adminPrevMonth() { adminCurMonth--; if(adminCurMonth<0){adminCurMonth=11;adminCurYear--;} adminSelectedDay=null; renderAdminCal(); renderAdminDayPanel(); }
+function adminNextMonth() { adminCurMonth++; if(adminCurMonth>11){adminCurMonth=0;adminCurYear++;} adminSelectedDay=null; renderAdminCal(); renderAdminDayPanel(); }
+
+async function selectAdminDay(d) {
+  adminSelectedDay = d;
+  await renderAdminCal();
+  await renderAdminDayPanel();
+}
+
+async function renderAdminDayPanel() {
+  const body = document.getElementById('adminDayBody');
+  const sub = document.getElementById('adminDaySub');
+  if (!adminSelectedDay) {
+    sub.textContent = 'Selecione uma data no calendário';
+    body.innerHTML = '<div class="admin-day-detail-empty">Escolha um dia no calendário ao lado para activar ou desactivar horários de atendimento.</div>';
+    return;
+  }
+  const d = adminSelectedDay;
+  const dateObj = new Date(adminCurYear, adminCurMonth, d);
+  const dayNames = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  sub.textContent = `${dayNames[dateObj.getDay()]}, ${d} de ${MONTHS[adminCurMonth]} ${adminCurYear}`;
+
+  const monthData = await loadAvailability(adminCurYear, adminCurMonth);
+  const entry = monthData.days[d] || null;
+  const isOpen = entry ? entry.open : DEFAULT_AVAIL_DAYS.includes(d);
+  let slotsState = {};
+  if (entry && entry.slots) {
+    slotsState = Object.assign({}, entry.slots);
+  } else {
+    const fallbackOpen = getOpenSlotsForDay(monthData, d);
+    SLOTS_BASE.forEach(s => slotsState[s] = fallbackOpen.includes(s));
+  }
+
+  body.innerHTML = `
+    <div class="admin-day-toggle-row">
+      <span>Dia disponível para reservas</span>
+      <label class="admin-switch">
+        <input type="checkbox" id="adminDayOpenToggle" ${isOpen ? 'checked' : ''}>
+        <span class="admin-switch-track"></span>
+      </label>
+    </div>
+    <p style="font-size:0.74rem;color:var(--text-subtle);margin-bottom:14px;letter-spacing:0.04em;text-transform:uppercase;">Horários</p>
+    <div class="admin-slots-edit-grid" id="adminSlotsGrid"></div>
+    <div class="admin-bulk-row">
+      <button class="admin-mini-btn" onclick="adminSetAllSlots(true)">Activar Todos</button>
+      <button class="admin-mini-btn" onclick="adminSetAllSlots(false)">Desactivar Todos</button>
+      <button class="admin-mini-btn primary" onclick="adminSaveDay()">Guardar Dia</button>
+    </div>
+  `;
+
+  const slotsGrid = document.getElementById('adminSlotsGrid');
+  SLOTS_BASE.forEach(s => {
+    const chip = document.createElement('div');
+    chip.className = 'admin-slot-chip' + (slotsState[s] ? ' on' : '');
+    chip.textContent = s;
+    chip.dataset.slot = s;
+    chip.onclick = () => chip.classList.toggle('on');
+    slotsGrid.appendChild(chip);
+  });
+
+  document.getElementById('adminDayOpenToggle').onchange = function() {
+    document.getElementById('adminSlotsGrid').style.opacity = this.checked ? '1' : '0.4';
+  };
+  document.getElementById('adminSlotsGrid').style.opacity = isOpen ? '1' : '0.4';
+}
+
+function adminSetAllSlots(on) {
+  document.querySelectorAll('#adminSlotsGrid .admin-slot-chip').forEach(chip => chip.classList.toggle('on', on));
+}
+
+async function adminSaveDay() {
+  const d = adminSelectedDay;
+  const isOpen = document.getElementById('adminDayOpenToggle').checked;
+  const slots = {};
+  document.querySelectorAll('#adminSlotsGrid .admin-slot-chip').forEach(chip => {
+    slots[chip.dataset.slot] = chip.classList.contains('on');
+  });
+  const key = availKey(adminCurYear, adminCurMonth);
+  const monthData = await loadAvailability(adminCurYear, adminCurMonth);
+  monthData.days[d] = { open: isOpen, slots };
+  try {
+    await window.storage.set('availability:' + key, JSON.stringify(monthData), true);
+    availabilityCache[key] = monthData;
+    showAdminToast('Disponibilidade do dia ' + d + ' guardada');
+    renderAdminCal();
+    // se o calendário público estiver na mesma vista, actualiza-o também
+    if (curYear === adminCurYear && curMonth === adminCurMonth) renderCal();
+  } catch (e) {
+    showAdminToast('Erro ao guardar. Tente novamente.');
+  }
+}
+
+async function adminBulkSetWeekdays(open) {
+  const key = availKey(adminCurYear, adminCurMonth);
+  const monthData = await loadAvailability(adminCurYear, adminCurMonth);
+  const daysInMonth = new Date(adminCurYear, adminCurMonth+1, 0).getDate();
+  const fullSlots = {};
+  SLOTS_BASE.forEach(s => fullSlots[s] = true);
+  for (let d=1; d<=daysInMonth; d++) {
+    const dow = new Date(adminCurYear, adminCurMonth, d).getDay();
+    if (dow !== 0 && dow !== 6) { // seg–sex
+      monthData.days[d] = { open: true, slots: Object.assign({}, fullSlots) };
+    }
+  }
+  try {
+    await window.storage.set('availability:' + key, JSON.stringify(monthData), true);
+    availabilityCache[key] = monthData;
+    showAdminToast('Dias úteis abertos com todos os horários');
+    renderAdminCal();
+    if (adminSelectedDay) renderAdminDayPanel();
+    if (curYear === adminCurYear && curMonth === adminCurMonth) renderCal();
+  } catch (e) { showAdminToast('Erro ao guardar.'); }
+}
+
+async function adminBulkSetMonth(open) {
+  if (!confirm('Tem a certeza que quer fechar TODOS os dias deste mês para reservas?')) return;
+  const key = availKey(adminCurYear, adminCurMonth);
+  const monthData = await loadAvailability(adminCurYear, adminCurMonth);
+  const daysInMonth = new Date(adminCurYear, adminCurMonth+1, 0).getDate();
+  const emptySlots = {};
+  SLOTS_BASE.forEach(s => emptySlots[s] = false);
+  for (let d=1; d<=daysInMonth; d++) {
+    monthData.days[d] = { open: false, slots: Object.assign({}, emptySlots) };
+  }
+  try {
+    await window.storage.set('availability:' + key, JSON.stringify(monthData), true);
+    availabilityCache[key] = monthData;
+    showAdminToast('Mês fechado para reservas');
+    renderAdminCal();
+    if (adminSelectedDay) renderAdminDayPanel();
+    if (curYear === adminCurYear && curMonth === adminCurMonth) renderCal();
+  } catch (e) { showAdminToast('Erro ao guardar.'); }
+}
+
+/* ── ADMIN REQUESTS (pedidos de reserva + contacto) ── */
+let allRequestsCache = [];
+let currentReqFilter = 'todos';
+
+async function loadAllRequests() {
+  const listEl = document.getElementById('adminReqList');
+  listEl.innerHTML = '<div class="admin-loading">A carregar pedidos…</div>';
+  try {
+    const listResult = await window.storage.list('request:', true);
+    const keys = (listResult && listResult.keys) || [];
+    const items = [];
+    for (const k of keys) {
+      try {
+        const r = await window.storage.get(k, true);
+        if (r && r.value) items.push(JSON.parse(r.value));
+      } catch (e) { /* ignora item corrompido */ }
+    }
+    items.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+    allRequestsCache = items;
+  } catch (e) {
+    allRequestsCache = [];
+  }
+  updateAdminStats();
+  renderReqList();
+}
+
+function updateAdminStats() {
+  const total = allRequestsCache.length;
+  const pendentes = allRequestsCache.filter(r => r.status === 'pendente').length;
+  const concluidos = allRequestsCache.filter(r => r.status === 'concluido').length;
+  document.getElementById('statPendentes').textContent = pendentes;
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statConcluidos').textContent = concluidos;
+  const badge = document.getElementById('pedidosBadge');
+  if (pendentes > 0) { badge.style.display = 'inline-flex'; badge.textContent = pendentes; }
+  else { badge.style.display = 'none'; }
+}
+
+function setReqFilter(f) {
+  currentReqFilter = f;
+  document.querySelectorAll('.admin-filter-btn').forEach(b => b.classList.toggle('active', b.dataset.f === f));
+  renderReqList();
+}
+
+function renderReqList() {
+  const listEl = document.getElementById('adminReqList');
+  let items = allRequestsCache;
+  if (currentReqFilter !== 'todos') items = items.filter(r => r.status === currentReqFilter);
+
+  if (items.length === 0) {
+    listEl.innerHTML = `<div class="admin-empty-state"><span class="ic">📭</span>Nenhum pedido encontrado nesta categoria.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = '';
+  items.forEach(r => {
+    const card = document.createElement('div');
+    card.className = 'admin-req-card';
+    const dateStr = new Date(r.createdAt).toLocaleString('pt-PT', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' });
+
+    let mainHtml = '';
+    if (r.kind === 'reserva') {
+      mainHtml = `
+        <div class="admin-req-top"><span class="admin-req-name">Pedido de Reserva</span><span class="admin-req-type">Agendamento</span></div>
+        <div class="admin-req-meta">${escapeHtml(r.serviceType||'')} · ${escapeHtml(r.planType||'')} · ${escapeHtml(r.groupSize||'')}<br>${escapeHtml(r.date||'')} às ${escapeHtml(r.slot||'')}</div>`;
+    } else {
+      mainHtml = `
+        <div class="admin-req-top"><span class="admin-req-name">${escapeHtml(r.name||'Sem nome')}</span><span class="admin-req-type">Contacto</span></div>
+        <div class="admin-req-meta">${escapeHtml(r.email||'sem email')}${r.company ? ' · ' + escapeHtml(r.company) : ''}${r.eventType ? ' · ' + escapeHtml(r.eventType) : ''}</div>
+        ${r.message ? `<div class="admin-req-msg">${escapeHtml(r.message)}</div>` : ''}`;
+    }
+
+    card.innerHTML = `
+      <div class="admin-req-main">
+        ${mainHtml}
+        <div style="color:var(--text-subtle);font-size:0.72rem;margin-top:8px;">${dateStr}</div>
+      </div>
+      <div class="admin-req-actions">
+        <select class="admin-status-pill ${r.status}" data-id="${r.id}" style="appearance:none;-webkit-appearance:none;">
+          <option value="pendente" ${r.status==='pendente'?'selected':''}>Pendente</option>
+          <option value="contactado" ${r.status==='contactado'?'selected':''}>Contactado</option>
+          <option value="concluido" ${r.status==='concluido'?'selected':''}>Concluído</option>
+        </select>
+        <button class="admin-req-del" title="Eliminar" data-id="${r.id}">🗑</button>
+      </div>
+    `;
+    const select = card.querySelector('select');
+    select.onchange = () => updateRequestStatus(r.id, select.value, select);
+    card.querySelector('.admin-req-del').onclick = () => deleteRequest(r.id);
+    listEl.appendChild(card);
+  });
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+async function updateRequestStatus(id, newStatus, selectEl) {
+  const item = allRequestsCache.find(r => r.id === id);
+  if (!item) return;
+  item.status = newStatus;
+  selectEl.className = 'admin-status-pill ' + newStatus;
+  try {
+    await window.storage.set('request:' + id, JSON.stringify(item), true);
+    updateAdminStats();
+  } catch (e) { showAdminToast('Erro ao actualizar estado.'); }
+}
+
+async function deleteRequest(id) {
+  if (!confirm('Eliminar este pedido permanentemente?')) return;
+  try {
+    await window.storage.delete('request:' + id, true);
+    allRequestsCache = allRequestsCache.filter(r => r.id !== id);
+    updateAdminStats();
+    renderReqList();
+    showAdminToast('Pedido eliminado');
+  } catch (e) { showAdminToast('Erro ao eliminar.'); }
+}
+</script>
+</body>
+</html>
